@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+input {
+  width: 80%;
+  padding: 10px;
+  margin: 10px;
+}
+
+.card {
+  display: inline-block;
+  padding: 15px;
+  margin: 10px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+.card:hover {
+  background: #ddd;
+}
+
+.selected {
+  background: lightgreen;
+}
+
+button {
+  padding: 12px 25px;
+  background: green;
+  color: white;
+  border: none;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h2 id="placeTitle"></h2>
+
+<input type="text" id="name" placeholder="Your Name"><br>
+<input type="tel" id="mobile" placeholder="Mobile Number"><br>
+<input type="text" id="city" placeholder="Your City"><br>
+<input type="date" id="date"><br>
+<input type="text" id="pickup" placeholder="Pickup Location"><br>
+
+<h3>Select Vehicle</h3>
+
+<div class="card" onclick="selectVehicle(this,'Innova')">Innova</div>
+<div class="card" onclick="selectVehicle(this,'Ertiga')">Ertiga</div>
+<div class="card" onclick="selectVehicle(this,'Etios')">Etios</div>
+
+<br>
+
+<button onclick="bookNow()">Book via WhatsApp</button>
+
+<script>
+let selectedVehicle = "";
+let place = "";
+
+const params = new URLSearchParams(window.location.search);
+place = params.get("place");
+
+document.getElementById("placeTitle").innerText = "Booking for " + place;
+
+function selectVehicle(el, vehicle) {
+  selectedVehicle = vehicle;
+  document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function bookNow() {
+  let name = document.getElementById("name").value;
+  let mobile = document.getElementById("mobile").value;
+  let city = document.getElementById("city").value;
+  let date = document.getElementById("date").value;
+  let pickup = document.getElementById("pickup").value;
+
+  if (!name || !mobile || !city || !date || !pickup || !selectedVehicle) {
+    alert("Fill all details");
+    return;
+  }
+
+  let msg = `Booking Request:
+Name: ${name}
+Mobile: ${mobile}
+City: ${city}
+Place: ${place}
+Date: ${date}
+Pickup: ${pickup}
+Vehicle: ${selectedVehicle}`;
+
+  window.open(`https://wa.me/919148251619?text=${encodeURIComponent(msg)}`);
+}
+</script>
+
+</body>
+</html>
